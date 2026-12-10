@@ -85,7 +85,7 @@ export default function Home() {
 
   const handleProceedToPay = () => {
     if (PAYMENT_CHECKOUT_URL === "https://dodopayments.com") {
-      alert("Demo Mode: Replace PAYMENT_CHECKOUT_URL on line 5 with your live Dodo Payments product link!");
+      alert("Demo Mode: Replace PAYMENT_CHECKOUT_URL on line 5 with your live Dodo Payments link!");
       setUnlocked(true);
       return;
     }
@@ -93,7 +93,7 @@ export default function Home() {
   };
 
   const fullText = result
-    ? `${result.lockedFullResume}\n\n--- COVER LETTER ---\n\n${result.lockedCoverLetter}`
+    ? result.lockedFullResume + "\n\n--- COVER LETTER ---\n\n" + result.lockedCoverLetter
     : "";
 
   const handleCopy = () => {
@@ -115,15 +115,20 @@ export default function Home() {
   const handlePrintPdf = () => {
     const printWindow = window.open("", "_blank");
     if (!printWindow) return;
+    const safeText = fullText.replace(/</g, "&lt;").replace(/>/g, "&gt;");
     printWindow.document.write(
-      `<html><head><title>Tailored Resume</title><style>body{font-family:Arial,sans-serif;line-height:1.6;padding:40px;color:#111;white-space:pre-wrap;}</style></head><body>${fullText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</body></html>`
+      "<html><head><title>Tailored Resume</title><style>body{font-family:Arial,sans-serif;line-height:1.6;padding:40px;color:#111;white-space:pre-wrap;}</style></head><body>" +
+        safeText +
+        "</body></html>"
     );
     printWindow.document.close();
     printWindow.print();
   };
 
+  const mainClass = "min-h-screen bg-slate-950 text-white p-6 md:p-12 " + (!unlocked ? "select-none" : "");
+
   return (
-    <main className={`min-h-screen bg-slate-950 text-white p-6 md:p-12 ${!unlocked ? "select-none" : ""}`}>
+    <main className={mainClass}>
       {privacyShield && !unlocked && (
         <div className="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center text-center p-6">
           <ShieldAlert className="w-12 h-12 text-rose-500 mb-3" />
@@ -233,4 +238,3 @@ export default function Home() {
                 <div className="relative p-6 rounded-xl bg-slate-950 border border-slate-800 h-56 overflow-hidden flex flex-col justify-center">
                   <div className="space-y-3 opacity-25 pointer-events-none">
                     <div className="h-4 bg-slate-600 rounded w-1/3" />
-                    <div className="h-3 bg-slate-700 rounded w-full" />
