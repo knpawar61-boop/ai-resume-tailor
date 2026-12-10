@@ -84,8 +84,8 @@ export default function Home() {
   };
 
   const handleProceedToPay = () => {
-    if (PAYMENT_CHECKOUT_URL.includes("YOUR_PRODUCT_ID")) {
-      alert("Demo Mode: Paste your live Dodo Payments link on line 5 of app/page.tsx to collect $2.99!");
+    if (PAYMENT_CHECKOUT_URL === "https://dodopayments.com") {
+      alert("Demo Mode: Replace PAYMENT_CHECKOUT_URL on line 5 with your live Dodo Payments product link!");
       setUnlocked(true);
       return;
     }
