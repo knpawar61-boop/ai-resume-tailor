@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Lock, Sparkles, Printer, ShieldAlert } from "lucide-react";
 
-const PAYMENT_URL = "https://checkout.dodopayments.com/buy/pdt_0NtnJY8mhCvE4qxA4iiaC?quantity=1&redirect_url=https://ai-resume-tailor-alpha.vercel.app&showDiscounts=false";
+const PAYMENT_URL = "https://checkout.dodopayments.com/buy/pdt_0NtnJY8mhCvE4qxA4iiaC?quantity=1&redirect_url=https://ai-resume-tailor-alpha.vercel.app%2F%3Fpaid%3Dtrue&showDiscounts=false";
 export default function Home() {
   const [resume, setResume] = useState("");
   const [jd, setJd] = useState("");
