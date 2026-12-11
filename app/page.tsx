@@ -21,7 +21,6 @@ export default function Home() {
     if (params.get("paid") === "true" && saved) {
       setResult(JSON.parse(saved));
       setUnlocked(true);
-      // Remove saved resume so refreshing or tailoring a 2nd resume requires a new payment
       localStorage.removeItem("saved_tailored_resume");
       window.history.replaceState({}, "", "/");
     }
@@ -199,7 +198,6 @@ export default function Home() {
           </div>
         )}
 
-        {/* Transparent Pricing Section for Payment Verification */}
         <section className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-lg font-bold text-white">Simple Pay-Per-Download Pricing</h2>
@@ -225,6 +223,7 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Required Compliance Footer */}
       <footer className="max-w-4xl w-full mx-auto mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
         <p>© {new Date().getFullYear()} ATS Resume Tailor. All rights reserved.</p>
+        <div className="flex flex-wrap gap-4">
+          <button onClick={() => setActivePolicy("terms")} className="hover:text-white cursor-pointer">
