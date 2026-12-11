@@ -1,6 +1,8 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
 
+const MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+
 export async function POST(req: Request) {
   try {
     const apiKey = process.env.GEMINI_API_KEY;
@@ -12,7 +14,6 @@ export async function POST(req: Request) {
     }
 
     const { resume, jobDescription } = await req.json();
-
     if (!resume || !jobDescription) {
       return NextResponse.json(
         { error: "Please provide both resume and job description." },
@@ -21,42 +22,50 @@ export async function POST(req: Request) {
     }
 
     const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({
-  model: "gemini-3.5-flash-lite",
-  generationConfig: { responseMimeType: "application/json" },
-});
-
-
     const prompt = `
-    You are an expert ATS (Applicant Tracking System) resume optimizer.
-    Analyze the RESUME against the JOB DESCRIPTION.
-    Return ONLY valid JSON with this exact structure:
-    {
-      "originalScore": number,
-      "newScore": number,
-      "missingKeywords": ["keyword1", "keyword2", "keyword3", "keyword4", "keyword5"],
-      "freePreviewSummary": "A strong 3-line tailored professional summary.",
-      "lockedFullResume": "The complete rewritten resume with high-impact bullet points matching the job description.",
-      "lockedCoverLetter": "A tailored, ready-to-send cover letter."
+You are an expert ATS (Applicant Tracking System) resume optimizer.
+Analyze the RESUME against the JOB DESCRIPTION.
+Return ONLY valid JSON with this exact structure:
+{
+  "originalScore": number,
+  "newScore": number,
+  "missingKeywords": ["keyword1", "keyword2", "keyword3", "keyword4", "keyword5"],
+  "freePreviewSummary": "A strong 3-line tailored professional summary.",
+  "lockedFullResume": "The complete rewritten resume with high-impact bullet points matching the job description.",
+  "lockedCoverLetter": "A tailored, ready-to-send cover letter."
+}
+
+RESUME:
+${resume}
+
+JOB DESCRIPTION:
+${jobDescription}
+`;
+
+    let lastError: any = null;
+
+    for (const modelName of MODELS) {
+      try {
+        const model = genAI.getGenerativeModel({
+          model: modelName,
+          generationConfig: { responseMimeType: "application/json" },
+        });
+        const result = await model.generateContent(prompt);
+        const text = result.response.text();
+        const data = JSON.parse(text);
+        return NextResponse.json(data);
+      } catch (err: any) {
+        lastError = err;
+        console.warn(`Model ${modelName} failed, trying fallback...`, err?.message);
+      }
     }
 
-    RESUME:
-    ${resume}
-
-    JOB DESCRIPTION:
-    ${jobDescription}
-    `;
-
-    const result = await model.generateContent(prompt);
-    const text = result.response.text();
-    const data = JSON.parse(text);
-
-    return NextResponse.json(data);
+    throw lastError || new Error("All AI models are temporarily busy.");
   } catch (error: any) {
     console.error("Gemini API Error:", error);
     return NextResponse.json(
-      { error: error?.message || "Unknown server error" },
-      { status: 500 }
+      { error: "AI service is temporarily busy. Please try again in a few seconds." },
+      { status: 503 }
     );
   }
 }
