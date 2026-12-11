@@ -3,7 +3,9 @@ import { useState, useEffect } from "react";
 import { Lock, Sparkles, Printer, ShieldAlert, CheckCircle2, X } from "lucide-react";
 
 const PAYMENT_URL =
-  "https://dodopayments.com";
+  "https://dodopayments.com" +
+  "?quantity=1&showDiscounts=false&redirect_url=" +
+  encodeURIComponent("https://vercel.app");
 
 const POLICIES: Record<string, { title: string; body: string }> = {
   terms: {
