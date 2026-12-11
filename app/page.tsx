@@ -2,10 +2,10 @@
 import { useState, useEffect } from "react";
 import { Lock, Sparkles, Printer, ShieldAlert, CheckCircle2, X } from "lucide-react";
 
-const DODO_BASE = ["https:/", "https://dodopayments.com", "buy", "pdt_0Ntr3riNHKtkFv6djOKLh"].join("/");
-const RETURN_TO = ["https:/", "ai-resume-tailor-alpha.vercel.app", "?paid=true"].join("/");
+const DODO_HOST = ["test", "checkout", "dodopayments", "com"].join(".");
+const DODO_BASE = `https://${DODO_HOST}/buy/pdt_0Ntr3riNHKtkFv6djOKLh`;
+const RETURN_TO = "https://vercel.app";
 const PAYMENT_URL = `${DODO_BASE}?quantity=1&showDiscounts=false&redirect_url=${encodeURIComponent(RETURN_TO)}`;
-
 
 const POLICIES: Record<string, { title: string; body: string }> = {
   terms: {
