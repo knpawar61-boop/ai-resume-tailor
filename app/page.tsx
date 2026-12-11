@@ -18,10 +18,11 @@ const POLICIES: Record<string, { title: string; body: string }> = {
     title: "Refund Policy",
     body: "Because digital AI documents are delivered immediately upon payment, purchases are non-refundable once unlocked. If a technical failure prevents delivery, contact us within 7 days for a full refund.",
   },
-  contact: {
+    contact: {
     title: "Contact Us",
-    body: "For order help, technical support, or refund inquiries, reach out to our support team anytime for a response within 24 hours.",
+    body: "Need help with your order, technical support, or a refund request? Email is this knpawar.61@gmail.com (Location: Nashik, Maharashtra, India) and we will respond within 24 hours.",
   },
+
 };
 
 export default function Home() {
