@@ -3,7 +3,7 @@ import { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://vercel.app',
+      url: 'https://' + 'ai-resume-tailor-alpha.vercel.app',
       lastModified: new Date(),
     },
   ]
