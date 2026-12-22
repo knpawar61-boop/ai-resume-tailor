@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Lock, Sparkles, Printer, ShieldAlert, CheckCircle2, X } from "lucide-react";
 
-const PAYMENT_URL = "https://rzp.io";
+const PAYMENT_URL = "https://rzp.io/rzp/ai-resume-tailor";
 
 const POLICIES: Record<string, { title: string; body: string }> = {
   terms: {
