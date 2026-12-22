@@ -7,21 +7,20 @@ const PAYMENT_URL = "https://rzp.io/rzp/ai-resume-tailor";
 const POLICIES: Record<string, { title: string; body: string }> = {
   terms: {
     title: "Terms & Conditions",
-    body: "Each $2.99 one-time payment grants access to download one tailored resume and cover letter PDF. You are responsible for reviewing your final document before submitting it to employers.",
+    body: "Each ₹249 one-time payment grants access to download one tailored resume and cover letter PDF. You are responsible for reviewing your final document before submitting it to employers.",
   },
   privacy: {
     title: "Privacy Policy",
-    body: "Submitted resume text and job descriptions are processed solely to generate your ATS score and tailored PDF. We do not sell or permanently store your personal resume data. Payments are handled by Dodo Payments.",
+    body: "Submitted resume text and job descriptions are processed solely to generate your ATS score and tailored PDF. We do not sell or permanently store your personal resume data. Payments are handled by Razorpay.",
   },
   refund: {
     title: "Refund Policy",
     body: "Because digital AI documents are delivered immediately upon payment, purchases are non-refundable once unlocked. If a technical failure prevents delivery, contact us within 7 days for a full refund.",
   },
-    contact: {
+  contact: {
     title: "Contact Us",
-    body: "Need help with your order, technical support, or a refund request? Email is this knpawar.61@gmail.com (Location: Nashik, Maharashtra, India) and we will respond within 24 hours.",
+    body: "Need help with your order, technical support, or a refund request? Email us at knpawar.61@gmail.com (Location: Nashik, Maharashtra, India) and we will respond within 24 hours.",
   },
-
 };
 
 export default function Home() {
