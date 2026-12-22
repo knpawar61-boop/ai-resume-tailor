@@ -116,7 +116,7 @@ export default function Home() {
       <div className="max-w-4xl w-full mx-auto space-y-8">
         <div className="text-center space-y-2">
           <h1 className="text-3xl md:text-5xl font-bold">Beat the ATS in <span className="text-emerald-400">10 Seconds</span></h1>
-          <p className="text-slate-400">Free ATS score analysis — $2.99 one-time payment to unlock & download your tailored Resume + Cover Letter PDF.</p>
+          <p className="text-slate-400">Free ATS score analysis — ₹249 one-time payment to unlock & download your tailored Resume + Cover Letter PDF.</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
@@ -150,9 +150,9 @@ export default function Home() {
               <div className="flex flex-col items-center justify-center bg-slate-950 border border-slate-800 rounded-xl p-8 text-center">
                 <Lock className="w-9 h-9 text-emerald-400 mb-3" />
                 <p className="font-bold text-xl">Your {result.newScore}% ATS Resume & Cover Letter Are Locked</p>
-                <p className="text-xs text-slate-400 mt-1 mb-5">One-time $2.99 payment unlocks instant PDF download for this resume.</p>
+                <p className="text-xs text-slate-400 mt-1 mb-5">One-time ₹249 payment unlocks instant PDF download for this resume.</p>
                 <button onClick={() => { window.location.href = PAYMENT_URL; }} className="px-8 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer">
-                  Pay $2.99 to Download PDF
+                  Pay ₹249 to Download PDF
                 </button>
               </div>
             )}
@@ -161,7 +161,7 @@ export default function Home() {
 
         <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
-            <h2 className="text-base font-bold">Pay-Per-Download Pricing — $2.99 One-Time</h2>
+            <h2 className="text-base font-bold">Pay-Per-Download Pricing — ₹249 One-Time</h2>
             <p className="text-xs text-slate-400 flex items-center gap-2 mt-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> No subscriptions • Instant Tailored Resume & Cover Letter PDF
             </p>
