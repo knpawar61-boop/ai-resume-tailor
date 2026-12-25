@@ -1,17 +1,17 @@
 "use client";
 import { useState, useEffect } from "react";
 import { Lock, Sparkles, Printer, ShieldAlert, CheckCircle2, X } from "lucide-react";
-
+const GLOBAL_PAYMENT_URL = "https://kishru07.gumroad.com/l/xpxkrs";
 const PAYMENT_URL = "https://rzp.io/rzp/ai-resume-tailor";
 
 const POLICIES: Record<string, { title: string; body: string }> = {
   terms: {
     title: "Terms & Conditions",
-    body: "Each ₹249 one-time payment grants access to download one tailored resume and cover letter PDF. You are responsible for reviewing your final document before submitting it to employers.",
+    body: "Each ₹249 (India) or $7 USD (Global) one-time payment grants access to download one tailored resume and cover letter PDF. You are responsible for reviewing your final document before submitting it to employers.",
   },
   privacy: {
     title: "Privacy Policy",
-    body: "Submitted resume text and job descriptions are processed solely to generate your ATS score and tailored PDF. We do not sell or permanently store your personal resume data. Payments are handled by Razorpay.",
+    body: "Submitted resume text and job descriptions are processed solely to generate your ATS score and tailored PDF. We do not sell or permanently store your personal resume data. Payments are handled securely by Razorpay (India) and Gumroad (Global).",
   },
   refund: {
     title: "Refund Policy",
@@ -116,7 +116,7 @@ export default function Home() {
       <div className="max-w-4xl w-full mx-auto space-y-8">
         <div className="text-center space-y-2">
           <h1 className="text-3xl md:text-5xl font-bold">Beat the ATS in <span className="text-emerald-400">10 Seconds</span></h1>
-          <p className="text-slate-400">Free ATS score analysis — ₹249 one-time payment to unlock & download your tailored Resume + Cover Letter PDF.</p>
+          <p className="text-slate-400">Free ATS score analysis — ₹249 (India) / $7 USD (Global) one-time payment to unlock & download your tailored Resume + Cover Letter PDF.</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
@@ -137,23 +137,32 @@ export default function Home() {
             </div>
 
             {unlocked ? (
-              <div className="flex items-center justify-between bg-slate-950 p-5 rounded-xl border border-emerald-500/40">
-                <div>
-                  <p className="font-bold text-emerald-400">Payment Verified — Resume Ready</p>
-                  <p className="text-xs text-slate-400">Click the button to save your official PDF file (valid for this 1 download).</p>
-                </div>
-                <button onClick={handlePdf} className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold flex items-center gap-2 cursor-pointer">
-                  <Printer className="w-4 h-4" /> Download PDF
-                </button>
-              </div>
+              <div className="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+  <span>How was your tailored resume & ATS score?</span>
+  <div className="flex gap-2">
+    <a href="mailto:knpawar.61@https://gmail.com" className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-400 font-medium">
+      👍 Helpful
+    </a>
+    <a href="mailto:knpawar.61@https://gmail.com" className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-400 font-medium">
+      👎 Needs Work
+    </a>
+  </div>
+</div>
+
             ) : (
               <div className="flex flex-col items-center justify-center bg-slate-950 border border-slate-800 rounded-xl p-8 text-center">
                 <Lock className="w-9 h-9 text-emerald-400 mb-3" />
                 <p className="font-bold text-xl">Your {result.newScore}% ATS Resume & Cover Letter Are Locked</p>
-                <p className="text-xs text-slate-400 mt-1 mb-5">One-time ₹249 payment unlocks instant PDF download for this resume.</p>
-                <button onClick={() => { window.location.href = PAYMENT_URL; }} className="px-8 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer">
-                  Pay ₹249 to Download PDF
-                </button>
+                <p className="text-xs text-slate-400 mt-1 mb-4">One-time payment unlocks instant PDF download for this resume.</p>
+<div className="flex flex-col sm:flex-row gap-3">
+  <button onClick={() => { window.location.href = PAYMENT_URL; }} className="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer">
+    Pay ₹249 (India — UPI / Cards)
+  </button>
+  <button onClick={() => { window.location.href = GLOBAL_PAYMENT_URL; }} className="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold cursor-pointer">
+    Pay $7 USD (Global Cards / PayPal)
+  </button>
+</div>
+
               </div>
             )}
           </div>
@@ -161,7 +170,8 @@ export default function Home() {
 
         <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
-            <h2 className="text-base font-bold">Pay-Per-Download Pricing — ₹249 One-Time</h2>
+            <h2 className="text-base font-bold">• Pay-Per-Download Pricing — ₹249 (India) / $7 USD (Global)
+</h2>
             <p className="text-xs text-slate-400 flex items-center gap-2 mt-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> No subscriptions • Instant Tailored Resume & Cover Letter PDF
             </p>
